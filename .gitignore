@@ -1,0 +1,37 @@
+# Залежності та сторонні бібліотеки (найважливіше)
+node_modules/
+/jspm_packages/
+
+# Системні файли Mac (які автоматично створює macOS)
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+
+
+# Звіти та логи тестів (генеруються після запусків)
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Папки репортів (наприклад, Allure чи Spec)
+allure-results/
+allure-report/
+coverage/
+.nyc_output/
+
+# Тимчасові файли або скріншоти помилок WebdriverIO
+errorShots/
+.tmp/
+tmp/
+
+# Налаштування вашого редактора коду (VS Code)
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
