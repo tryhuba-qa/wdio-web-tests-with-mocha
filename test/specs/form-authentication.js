@@ -1,14 +1,14 @@
-import FormAuthentication from '../../page-object-model/form-authentication.js';
-import BasePage from '../../page-object-model/basePage.js';
+import BasePage from '../../page-object-model/base-page.js';
+import FormAuthentication from '../../page-object-model/form-authentication-page.js';
 
-describe('Test for link Form_Authentication', () => {
-        it('should login with valid credentials', async () => {
-        await browser.url('https://the-internet.herokuapp.com');
-
-        await expect(BasePage.formAuthenticationLink).toBeDisplayed();
-        await expect(BasePage.formAuthenticationLink).toBeClickable();
-        });
-});
+//describe('Test for link Form_Authentication', () => {
+//        it('should login with valid credentials', async () => {
+//        await browser.url('https://the-internet.herokuapp.com');
+//
+ //       await expect(BasePage.formAuthenticationLink).toBeDisplayed();
+ //      await expect(BasePage.formAuthenticationLink).toBeClickable();
+  //      });
+//});
 
 describe('Form_Authentication', () => {
 

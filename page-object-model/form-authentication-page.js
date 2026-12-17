@@ -1,4 +1,4 @@
-class FormAuthentication {
+class FormAuthentication extends BasePage {
      get header() {
         return $('h2');
      }

@@ -20,8 +20,10 @@ The tests cover user flows such as navigating from the home page to a feature pa
 
 - `describe` / `it` structure
 - hooks `beforeEach` / `before` / `afterEach` / `after`
-- Element location with CSS selectors and XPath (by id, attributes and text), inspecting the DOM in browser DevTools
+- Element location with CSS selectors, inspecting the DOM in browser DevTools
 - Stable locators (`id`, attributes) instead of position-based XPath
+- Page Object Model (POM)
+- Assertions (expect-webdriverio)
 - Waiting for conditions instead of fixed `pause()` calls
 
 
