@@ -1,21 +1,26 @@
-import BasePage from '../../page-object-model/base-page.js';
-import FormAuthentication from '../../page-object-model/form-authentication-page.js';
+import HomePage from '../../POM/home-page.js';
+import FormAuthentication from '../../POM/form-authentication.js';
 
-//describe('Test for link Form_Authentication', () => {
-//        it('should login with valid credentials', async () => {
-//        await browser.url('https://the-internet.herokuapp.com');
-//
- //       await expect(BasePage.formAuthenticationLink).toBeDisplayed();
- //      await expect(BasePage.formAuthenticationLink).toBeClickable();
-  //      });
-//});
+describe('Checking the link', () => {
+       it('Checking the link', async () => {
+        await browser.url('https://the-internet.herokuapp.com');
 
-describe('Form_Authentication', () => {
+       await expect(HomePage.formAuthenticationLink).toBeDisplayed();
+      await expect(HomePage.formAuthenticationLink).toBeClickable();
+        });
+});
+
+describe('Form Authentication', () => {
 
     beforeEach(async () => {
         await browser.url('https://the-internet.herokuapp.com');
-        await BasePage.formAuthenticationLink.click();
+        await HomePage.formAuthenticationLink.click();
     });
+
+     afterEach(async () => {
+            await HomePage.homeLink.click();
+            
+        });
 
 //Positive test cases
 

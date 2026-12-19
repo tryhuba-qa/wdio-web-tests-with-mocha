@@ -1,4 +1,6 @@
-class FormAuthentication extends BasePage {
+import { HomePage } from './home-page.js';
+
+class FormAuthentication extends HomePage {
      get header() {
         return $('h2');
      }
@@ -15,18 +17,18 @@ class FormAuthentication extends BasePage {
         return $('.radius');
      }
 
-     get clickOnTheLoginButton() {
-        return this.loginButton.click();
-     }
-
      get errorMessage() {
          return $('#flash');
      }
 
+     async clickOnTheLoginButton() {
+    await this.loginButton.click();
+}
+
      async login(username, password) {
         await this.usernameInput.setValue(username);
         await this.passwordInput.setValue(password);
-        await this.clickOnTheLoginButton;
+        await this.clickOnTheLoginButton();
      }
 }
 export default new FormAuthentication();
