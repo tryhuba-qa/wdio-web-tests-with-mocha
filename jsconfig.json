@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "types": [
+      "node",
+      "@wdio/globals/types",
+      "expect-webdriverio",
+      "@wdio/mocha-framework"
+    ]
+  },
+  "include": [
+    "**/*.js"
+  ]
+}

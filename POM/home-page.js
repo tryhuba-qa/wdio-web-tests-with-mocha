@@ -1,8 +1,7 @@
 export class HomePage {
     get homeLink() {
         return $('.home-link');
-    }
-    
+    } 
     get formAuthenticationLink() {
         return $('=Form Authentication');
     }
@@ -15,5 +14,10 @@ export class HomePage {
     get accessibilityIssuesLink() {
         return $('=Accessibility Issues');
     }
+    get addRemoveElements(){
+        return $('=Add/Remove Elements');
+    }
+    
+
 }
 export default new HomePage();
