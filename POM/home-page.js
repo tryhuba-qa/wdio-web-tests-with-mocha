@@ -12,5 +12,8 @@ export class HomePage {
     get dropdownLink() {
         return $('=Dropdown');
     }
+    get accessibilityIssuesLink() {
+        return $('=Accessibility Issues');
+    }
 }
 export default new HomePage();
