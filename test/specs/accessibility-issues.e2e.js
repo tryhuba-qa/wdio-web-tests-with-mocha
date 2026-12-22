@@ -33,8 +33,8 @@ describe('Accessibility Issues', () => {
        await expect(AccessibilityIssues.buttonName).toBeDisplayed();
        await expect(AccessibilityIssues.buttonName).not.toHaveAttribute('aria-label', '');
 
-      await expect(AccessibilityIssues.linkName).toBeDisplayed();
-      await expect(AccessibilityIssues.linkName).not.toHaveAttribute('aria-label', '');
+       await expect(AccessibilityIssues.linkName).toBeDisplayed();
+       await expect(AccessibilityIssues.linkName).not.toHaveAttribute('aria-label', '');
 
        await expect(AccessibilityIssues.colorContrast).toBeDisplayed();
        await expect(AccessibilityIssues.colorContrast).toHaveAttribute('style','color: #cccccc;');
@@ -46,32 +46,29 @@ describe('Accessibility Issues', () => {
        await expect(AccessibilityIssues.headingOrder).toBeDisplayed();
        const tag = await AccessibilityIssues.headingOrder.getTagName();
            expect(tag).not.toBe('h4');
-
     });
 
     it('Click on the link for checked', async () => {
-      await AccessibilityIssues.clickOnTheLinkForChecked();
+       await AccessibilityIssues.clickOnTheLinkForChecked();
 
-      await expect(AccessibilityIssues.image).toHaveAttribute('alt', 'Profile photo');
+       await expect(AccessibilityIssues.image).toHaveAttribute('alt', 'Profile photo');
       
-      await expect(AccessibilityIssues.searchLabel).toExist();
-      await expect(AccessibilityIssues.searchLabel).toHaveText('Search');
+       await expect(AccessibilityIssues.searchLabel).toExist();
+       await expect(AccessibilityIssues.searchLabel).toHaveText('Search');
 
-      await expect(AccessibilityIssues.sizeLabel).toExist();
-      await expect(AccessibilityIssues.sizeLabel).toHaveText('Size');
+       await expect(AccessibilityIssues.sizeLabel).toExist();
+       await expect(AccessibilityIssues.sizeLabel).toHaveText('Size');
 
-      await expect(AccessibilityIssues.buttonName).toHaveAttribute('aria-label', 'Settings');
+       await expect(AccessibilityIssues.buttonName).toHaveAttribute('aria-label', 'Settings');
 
-      await expect(AccessibilityIssues.linkName).toHaveAttribute('aria-label', 'Home');
+       await expect(AccessibilityIssues.linkName).toHaveAttribute('aria-label', 'Home');
       
-      await expect(AccessibilityIssues.colorContrast).toHaveAttribute('style','color: #595959;');
+       await expect(AccessibilityIssues.colorContrast).toHaveAttribute('style','color: #595959;');
       
-      await expect(AccessibilityIssues.arieRoles).toHaveAttribute('role', 'button');
+       await expect(AccessibilityIssues.arieRoles).toHaveAttribute('role', 'button');
       
-      const tag = await AccessibilityIssues.headingOrder.getTagName();
-           expect(tag).toBe('h4');
+       const tag = await AccessibilityIssues.headingOrder.getTagName();
+            expect(tag).toBe('h4');
 
     });
-
-
 });
