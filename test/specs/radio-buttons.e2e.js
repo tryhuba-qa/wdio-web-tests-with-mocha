@@ -1,5 +1,5 @@
-import HomePage from "../POM/home-page.js";
-import RadioButton from "../POM/radio-buttons.js";
+import HomePage from "../../POM/home-page.js";
+import RadioButton from "../../POM/radio-buttons.js";
 
 describe('Radio Buttons', () => {
     beforeEach(async () => {
