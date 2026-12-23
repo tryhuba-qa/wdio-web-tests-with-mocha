@@ -26,9 +26,12 @@ export class HomePage {
     } 
     get checkboxesLink(){
         return $('=Checkboxes');
-    }   
-// Checkboxes 
-//radio
+    } 
+    get radioButtonLink() {
+        return $('=Radio Buttons');
+    }  
+
+
 //hovers
 //key-pressed
 //frames
