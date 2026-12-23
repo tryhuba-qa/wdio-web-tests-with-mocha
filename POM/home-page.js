@@ -3,7 +3,6 @@ export class HomePage {
         return $('.home-link');
     } 
 
-//всього 78 посилань-тестів
     get formAuthenticationLink() {
         return $('=Form Authentication');
     }
@@ -24,7 +23,15 @@ export class HomePage {
     }
     get notificationMessagesLink(){
         return $('=Notification Messages');
-    }    
-
+    } 
+    get checkboxesLink(){
+        return $('=Checkboxes');
+    }   
+// Checkboxes 
+//radio
+//hovers
+//key-pressed
+//frames
+//date and time
 }
 export default new HomePage();
