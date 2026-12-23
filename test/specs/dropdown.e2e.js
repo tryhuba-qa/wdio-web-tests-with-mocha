@@ -7,10 +7,6 @@ describe('Dropdown', () => {
         await HomePage.dropdownLink.click();
     });
 
-    afterEach(async () => {
-        await HomePage.homeLink.click();
-    });
-
     it('should select option 1 from the dropdown', async () => {
         await Dropdown.selectOptionByValue('1');
 
@@ -28,6 +24,4 @@ describe('Dropdown', () => {
         await expect(Dropdown.dropdownField).toHaveText(expect.stringContaining('Option 2'));
 
     });
-
-
 });

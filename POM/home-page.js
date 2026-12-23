@@ -2,6 +2,8 @@ export class HomePage {
     get homeLink() {
         return $('.home-link');
     } 
+
+//всього 78 посилань-тестів
     get formAuthenticationLink() {
         return $('=Form Authentication');
     }
@@ -14,10 +16,12 @@ export class HomePage {
     get accessibilityIssuesLink() {
         return $('=Accessibility Issues');
     }
-    get addRemoveElements(){
+    get addRemoveElementsLink(){
         return $('=Add/Remove Elements');
     }
-    
+    get dynamicContentLink(){
+        return $('=Dynamic Content');
+    }    
 
 }
 export default new HomePage();

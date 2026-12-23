@@ -4,7 +4,7 @@ import AddRemoveElements from "../../POM/add-remove-elements.js";
 describe('Add/Remove Elements', () => {
     beforeEach(async () => {
         await browser.url('https://the-internet.herokuapp.com');
-        await HomePage.addRemoveElements.click();
+        await HomePage.addRemoveElementsLink.click();
     });
 
      afterEach(async () => {

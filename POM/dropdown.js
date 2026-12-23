@@ -10,7 +10,7 @@ class Dropdown extends HomePage {
     }
 
     async selectOptionByValue(value) {
-        await this.dropdownField.selectByAttribute('value', value);
+        return this.dropdownField.selectByAttribute('value', value);
     }
 
 

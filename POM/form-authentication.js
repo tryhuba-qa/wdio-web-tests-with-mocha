@@ -21,14 +21,14 @@ class FormAuthentication extends HomePage {
          return $('#flash');
      }
 
-     async clickOnTheLoginButton() {
-    await this.loginButton.click();
-}
+      async clickOnTheLoginButton() {
+         return this.loginButton.click();
+      }
 
-     async login(username, password) {
+      async login(username, password) {
         await this.usernameInput.setValue(username);
         await this.passwordInput.setValue(password);
         await this.clickOnTheLoginButton();
-     }
+      }
 }
 export default new FormAuthentication();

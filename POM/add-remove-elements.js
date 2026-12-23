@@ -14,17 +14,17 @@ class AddRemoveElements extends HomePage {
     return $$('#elements button.added-manually');
     }
 
-  async clickOnAddElement(count = 1) {
-    for (let i = 0; i < count; i++) {
+    async clickOnAddElement(count = 1) {
+      for (let i = 0; i < count; i++) {
         await this.addElement.click();
+      }
     }
-  }
 
-  async clickOnDeleteElement(count = 1) {
-    for (let i = 0; i < count; i++) {
+    async clickOnDeleteElement(count = 1) {
+      for (let i = 0; i < count; i++) {
         await this.deleteElement.click();
     }
-  }
+    }
 }
 
 export default new AddRemoveElements();
