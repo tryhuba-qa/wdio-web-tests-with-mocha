@@ -21,6 +21,9 @@ export class HomePage {
     }
     get dynamicContentLink(){
         return $('=Dynamic Content');
+    }
+    get notificationMessagesLink(){
+        return $('=Notification Messages');
     }    
 
 }
