@@ -29,12 +29,15 @@ export class HomePage {
     } 
     get radioButtonLink() {
         return $('=Radio Buttons');
-    }  
+    } 
+    get hoversLink() {
+        return $('=Hovers');
+    } 
 
 
 //hovers
 //key-pressed
-//frames
+//pointer events
 //date and time
 }
 export default new HomePage();
