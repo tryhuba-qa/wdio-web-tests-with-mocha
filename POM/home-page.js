@@ -33,10 +33,12 @@ export class HomePage {
     get hoversLink() {
         return $('=Hovers');
     } 
+    get keyPressesLink() {
+        return $('=Key Presses');
+    }
 
 
-//hovers
-//key-pressed
+
 //pointer events
 //date and time
 }
