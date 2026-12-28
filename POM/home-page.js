@@ -37,9 +37,5 @@ export class HomePage {
         return $('=Key Presses');
     }
 
-
-
-//pointer events
-//date and time
 }
 export default new HomePage();
