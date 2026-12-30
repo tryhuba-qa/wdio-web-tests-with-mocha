@@ -108,7 +108,11 @@ npx wdio run ./wdio.conf.js --spec ./test/specs/[nameTest].e2e.js
 
 
 
-https://github.com/user-attachments/assets/6d49ee9d-876b-4631-82bf-678b93a579cd
+
+
+https://github.com/user-attachments/assets/9a771c2a-e920-41c8-9337-49c1183bdab1
+
+
 
 
 
