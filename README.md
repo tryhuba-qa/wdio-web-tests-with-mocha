@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/4756a2db-c2c5-405e-965b-81f226914002
-
 # WDIO Web Tests
 
 Web UI test automation with **WebdriverIO**, **Mocha** and **JavaScript**.
