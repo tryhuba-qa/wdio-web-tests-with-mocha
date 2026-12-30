@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/4756a2db-c2c5-405e-965b-81f226914002
+
 # WDIO Web Tests
 
 Web UI test automation with **WebdriverIO**, **Mocha** and **JavaScript**.
@@ -105,6 +109,10 @@ npx wdio run ./wdio.conf.js --spec ./test/specs/[nameTest].e2e.js
 ## Demo
 
 ### Test Execution & Console Report
+
+
+https://github.com/user-attachments/assets/1841f899-ff7b-4013-95f0-c29e069be39b
+
 
 
 
