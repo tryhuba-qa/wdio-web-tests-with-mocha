@@ -1,9 +1,9 @@
-import HomePage from '../../POM/home-page.js';
-import Hovers from '../../POM/hovers.js';
+import HomePage from '../../Page Object Model/home-page.js';
+import Hovers from '../../Page Object Model/hovers.js';
 
 describe('Hovers', () => {
     beforeEach(async () => {
-        await browser.url('https://the-internet.herokuapp.com');
+        await HomePage.open();
         await HomePage.hoversLink.click();
     });
 
@@ -16,6 +16,16 @@ describe('Hovers', () => {
         await expect(Hovers.profileLinks[index]).toBeDisplayed();
         await expect(Hovers.profileLinks[index]).toBeClickable();
     }
+
+    it('should display footer and navigate to home page when clicking home link', async () => {
+        await expect(Hovers.pageFooter).toBeDisplayed();
+        await expect(Hovers.homeLink).toBeDisplayed();
+        await expect(Hovers.homeLink).toBeClickable();
+
+        await Hovers.clickHomeLink();
+        await expect(browser).toHaveUrl('https://the-internet.herokuapp.com/');
+        await expect(HomePage.header).toHaveText('Welcome to the-internet');
+    });
 
     it('should display page header with correct text', async () => {
         await expect(Hovers.header).toBeDisplayed();
@@ -58,7 +68,7 @@ describe('Hovers', () => {
         await Hovers.clickOnProfileLink(1);
         await expect(browser).toHaveUrl(expect.stringContaining('/users/2'));
     });
-    
+
     it('should navigate to user3 profile page when clicking View profile link', async () => {
         await Hovers.clickOnProfileLink(2);
         await expect(browser).toHaveUrl(expect.stringContaining('/users/3'));

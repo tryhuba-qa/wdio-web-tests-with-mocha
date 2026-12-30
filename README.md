@@ -18,20 +18,19 @@ The tests cover user flows such as navigating from the home page to a feature pa
 
 ## Practices used
 
-- `describe` / `it` structure
-- hooks `beforeEach` / `before` / `afterEach` / `after`
+- `describe` / `it` structure with atomic test cases
+- Hooks (`beforeEach` / `before` / `afterEach` / `after`) for test setup and preconditions
 - Element location with CSS selectors, inspecting the DOM in browser DevTools
 - Stable locators (`id`, attributes) instead of position-based XPath
-- Page Object Model (POM)
-- Assertions (expect-webdriverio)
+- Page Object Model (POM) with `BasePage` inheritance
+- Parameterized helper functions & Data-Driven Testing (DDT) approach (DRY principle)
+- Assertions (`expect-webdriverio`)
 - Waiting for conditions instead of fixed `pause()` calls
-- Reusable helper functions
-- Keyboard actions (browser.keys)
-- Mouse hover (moveTo)
-- Array assertions
-- Drag and drop interactions (dragAndDrop)
-- Dropdown selection (selectByVisibleText / selectByAttribute)
-
+- Keyboard actions (`browser.keys`)
+- Mouse hover (`moveTo`)
+- Array assertions (`toBeElementsArrayOfSize`)
+- Drag and drop interactions (`dragAndDrop`)
+- Dropdown selection (`selectByVisibleText` / `selectByAttribute`)
 
 
 ## What is covered
@@ -52,37 +51,17 @@ The tests cover user flows such as navigating from the home page to a feature pa
 ## Project Structure
 
 ```text
-├── POM/                            # Page Object classes (locators and page interaction methods)
-│   ├── accessibility-issues.js
-│   ├── add-remove-elements.js
-│   ├── checkboxes.js
-│   ├── drag-and-drop.js
-│   ├── dropdown.js
-│   ├── dynamic-content.js
-│   ├── form-authentication.js
+├── Page Object Model/      # Page Object classes (BasePage, HomePage, and feature pages)
+│   ├── base-page.js
 │   ├── home-page.js
-│   ├── hovers.js
-│   ├── key-presses.js
-│   ├── notification-messages.js
-│   └── radio-buttons.js
+│   └── ... (11 feature page objects)
 ├── test/
-│   └── specs/                      # Mocha test suites
-│       ├── accessibility-issues.e2e.js
-│       ├── add-remove-elements.e2e.js
-│       ├── checkboxes.e2e.js
-│       ├── drag-and-drop.e2e.js
-│       ├── dropdown.e2e.js
-│       ├── dynamic-content.e2e.js
-│       ├── form-authentication.e2e.js
-│       ├── hovers.e2e.js
-│       ├── key-presses.e2e.js
-│       ├── notification-messages.e2e.js
-│       └── radio-buttons.e2e.js
-├── wdio.conf.js                    # WebdriverIO configuration
-├── jsconfig.json                   # IntelliSense & type definitions config
-└── package.json                    # Dependencies and test scripts
+│   └── specs/
+|       └──  ...            # 11 Mocha test suites (*.e2e.js)
+├── wdio.conf.js            # WebdriverIO configuration
+├── jsconfig.json           # IntelliSense config
+└── package.json            # Dependencies and scripts
 ```
-
 
 ## Getting started
 
@@ -122,6 +101,10 @@ npm run wdio
 ```bash
 npx wdio run ./wdio.conf.js --spec ./test/specs/[nameTest].e2e.js
 ```
+
+## Demo
+
+### Test Execution & Console Report
 
 
 

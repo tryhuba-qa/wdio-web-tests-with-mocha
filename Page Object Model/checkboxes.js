@@ -1,6 +1,6 @@
-import { HomePage } from "./home-page.js";
+import {BasePage} from './base-page.js';
 
-class Checkboxes extends HomePage {
+class Checkboxes extends BasePage {
     get header() {
         return $('h3');
     }

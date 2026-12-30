@@ -1,6 +1,6 @@
-import { HomePage } from "./home-page.js";
+import {BasePage} from './base-page.js';
 
-class KeyPresses extends HomePage {
+class KeyPresses extends BasePage {
    get header() {
     return $('h3');
    }

@@ -1,10 +1,20 @@
-import HomePage from '../../POM/home-page.js';
-import AccessibilityIssues from '../../POM/accessibility-issues.js';
+import HomePage from '../../Page Object Model/home-page.js';
+import AccessibilityIssues from '../../Page Object Model/accessibility-issues.js';
 
 describe('Accessibility Issues', () => {
     beforeEach(async () => {
-        await browser.url('https://the-internet.herokuapp.com');
+        await HomePage.open();
         await HomePage.accessibilityIssuesLink.click();
+    });
+
+    it('should display footer and navigate to home page when clicking home link', async () => {
+        await expect(AccessibilityIssues.pageFooter).toBeDisplayed();
+        await expect(AccessibilityIssues.homeLink).toBeDisplayed();
+        await expect(AccessibilityIssues.homeLink).toBeClickable();
+
+        await AccessibilityIssues.clickHomeLink();
+        await expect(browser).toHaveUrl('https://the-internet.herokuapp.com/');
+        await expect(HomePage.header).toHaveText('Welcome to the-internet');
     });
 
     describe('Initial state (with intentional issues)', () => {

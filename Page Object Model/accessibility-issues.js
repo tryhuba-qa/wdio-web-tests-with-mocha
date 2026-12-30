@@ -1,6 +1,7 @@
-import {HomePage} from './home-page.js';
 
-class AccessibilityIssues extends HomePage {
+import { BasePage } from './base-page.js';
+
+class AccessibilityIssues extends BasePage {
     get header() {
         return $('h3');
     }

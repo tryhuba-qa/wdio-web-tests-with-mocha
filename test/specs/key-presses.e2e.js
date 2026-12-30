@@ -1,12 +1,10 @@
 import { Key } from 'webdriverio';
-import HomePage from '../../POM/home-page.js';
-import KeyPresses from '../../POM/key-presses.js';
-
-
+import HomePage from '../../Page Object Model/home-page.js';
+import KeyPresses from '../../Page Object Model/key-presses.js';
 
 describe('Key Presses', () => {
     beforeEach(async () => {
-        await browser.url('https://the-internet.herokuapp.com');
+        await HomePage.open();
         await HomePage.keyPressesLink.click();
     });
 
@@ -16,12 +14,22 @@ describe('Key Presses', () => {
         await expect(KeyPresses.result).toHaveText(`You entered: ${expectedText}`);
     }
 
+    it('should display footer and navigate to home page when clicking home link', async () => {
+        await expect(KeyPresses.pageFooter).toBeDisplayed();
+        await expect(KeyPresses.homeLink).toBeDisplayed();
+        await expect(KeyPresses.homeLink).toBeClickable();
+
+        await KeyPresses.clickHomeLink();
+        await expect(browser).toHaveUrl('https://the-internet.herokuapp.com/');
+        await expect(HomePage.header).toHaveText('Welcome to the-internet');
+    });
+
     it('should display page header with correct text', async () => {
         await expect(KeyPresses.header).toBeDisplayed();
         await expect(KeyPresses.header).toHaveText('Key Presses');
     });
 
-    it('should display input field and hide result text by default', async () => {
+    it('should display input field and empty result text by default', async () => {
         await expect(KeyPresses.input).toBeDisplayed();
         await expect(KeyPresses.result).toHaveText('');
     });

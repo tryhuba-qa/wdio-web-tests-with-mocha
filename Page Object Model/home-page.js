@@ -1,8 +1,9 @@
-export class HomePage {
-    get homeLink() {
-        return $('.home-link');
-    } 
+import {BasePage} from './base-page.js';
 
+class HomePage extends BasePage {
+    get header() {
+        return $('.heading');
+    }
     get formAuthenticationLink() {
         return $('=Form Authentication');
     }
@@ -15,7 +16,7 @@ export class HomePage {
     get accessibilityIssuesLink() {
         return $('=Accessibility Issues');
     }
-    get addRemoveElementsLink(){
+    get addRemoveLink(){
         return $('=Add/Remove Elements');
     }
     get dynamicContentLink(){

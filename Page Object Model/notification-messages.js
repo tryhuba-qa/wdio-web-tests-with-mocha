@@ -1,6 +1,6 @@
-import {HomePage} from './home-page.js'
+import {BasePage} from './base-page.js';
 
-class NotificationMessages extends HomePage {
+class NotificationMessages extends BasePage {
 get header() {
     return $('h3');
 }

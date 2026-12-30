@@ -1,6 +1,6 @@
-import { HomePage } from "./home-page.js";
+import {BasePage} from './base-page.js';
 
-class Hovers extends HomePage {
+class Hovers extends BasePage {
     get header() {
        return $('h3');
     }

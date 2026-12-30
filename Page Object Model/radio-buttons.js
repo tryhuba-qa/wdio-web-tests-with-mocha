@@ -1,6 +1,6 @@
-import { HomePage } from "./home-page.js";
+import {BasePage} from './base-page.js';
 
-class RadioButton extends HomePage {
+class RadioButton extends BasePage {
     get resultText() {
         return $('#result');
     }

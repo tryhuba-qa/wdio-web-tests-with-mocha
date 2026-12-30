@@ -1,83 +1,68 @@
-import HomePage from '../../POM/home-page.js';
-import FormAuthentication from '../../POM/form-authentication.js';
-
-describe('Checking the link', () => {
-       it('Checking the link', async () => {
-        await browser.url('https://the-internet.herokuapp.com');
-
-       await expect(HomePage.formAuthenticationLink).toBeDisplayed();
-      await expect(HomePage.formAuthenticationLink).toBeClickable();
-        });
-});
+import HomePage from '../../Page Object Model/home-page.js';
+import FormAuthentication from '../../Page Object Model/form-authentication.js';
 
 describe('Form Authentication', () => {
-
     beforeEach(async () => {
-        await browser.url('https://the-internet.herokuapp.com');
+        await HomePage.open();
         await HomePage.formAuthenticationLink.click();
     });
 
-     afterEach(async () => {
-            await HomePage.homeLink.click();
-            
-        });
+    async function verifyInvalidLogin(username, password, expectedError) {
+        await FormAuthentication.login(username, password);
 
-//Positive test cases
+        await expect(FormAuthentication.errorMessage).toBeDisplayed();
+        await expect(FormAuthentication.errorMessage).toHaveText(expect.stringContaining(expectedError));
+    }
 
+    it('should display footer and navigate to home page when clicking home link', async () => {
+        await expect(FormAuthentication.pageFooter).toBeDisplayed();
+        await expect(FormAuthentication.homeLink).toBeDisplayed();
+        await expect(FormAuthentication.homeLink).toBeClickable();
+
+        await FormAuthentication.clickHomeLink();
+        await expect(browser).toHaveUrl('https://the-internet.herokuapp.com/');
+        await expect(HomePage.header).toHaveText('Welcome to the-internet');
+    });
+
+    it('should display login page elements', async () => {
+        await expect(FormAuthentication.header).toBeDisplayed();
+        await expect(FormAuthentication.header).toHaveText('Login Page');
+        await expect(FormAuthentication.usernameInput).toBeDisplayed();
+        await expect(FormAuthentication.passwordInput).toBeDisplayed();
+        await expect(FormAuthentication.loginButton).toBeDisplayed();
+        await expect(FormAuthentication.loginButton).toBeClickable();
+    });
+
+    // Positive test case
     it('should login with valid credentials', async () => {
         await FormAuthentication.login('tomsmith', 'SuperSecretPassword!');
 
         await expect(browser).toHaveUrl('https://the-internet.herokuapp.com/secure');
-        await expect ( await $('h2')).toHaveText('Secure Area');
-
+        await expect(FormAuthentication.secureAreaHeader).toHaveText('Secure Area');
     });
 
- //Negative test cases 
-
+    // Negative test cases
     it('should not login with invalid credentials', async () => {
-        await FormAuthentication.login('invalidUser', 'invalidPassword');
-
-        await expect(FormAuthentication.errorMessage).toBeDisplayed();
-        await expect(FormAuthentication.errorMessage).toHaveText(expect.stringContaining('Your username is invalid!'));
-
+        await verifyInvalidLogin('invalidUser', 'invalidPassword', 'Your username is invalid!');
     });
 
-    it('should not login with invalid email', async () => {
-        await FormAuthentication.login('invalidUser', 'SuperSecretPassword!');
-
-        await expect(FormAuthentication.errorMessage).toBeDisplayed();
-        await expect(FormAuthentication.errorMessage).toHaveText(expect.stringContaining('Your username is invalid!'));
-
+    it('should not login with invalid username', async () => {
+        await verifyInvalidLogin('invalidUser', 'SuperSecretPassword!', 'Your username is invalid!');
     });
 
     it('should not login with invalid password', async () => {
-        await FormAuthentication.login('tomsmith', 'invalidPassword');
-
-        await expect(FormAuthentication.errorMessage).toBeDisplayed();
-        await expect(FormAuthentication.errorMessage).toHaveText(expect.stringContaining('Your password is invalid!'));
-
+        await verifyInvalidLogin('tomsmith', 'invalidPassword', 'Your password is invalid!');
     });
 
     it('should not login with empty credentials', async () => {
-        await FormAuthentication.login('', '');
-
-        await expect(FormAuthentication.errorMessage).toBeDisplayed();
-        await expect(FormAuthentication.errorMessage).toHaveText(expect.stringContaining('Your username is invalid!'));
+        await verifyInvalidLogin('', '', 'Your username is invalid!');
     });
 
-    it('should not login with empty email', async () => {
-        await FormAuthentication.login('', 'SuperSecretPassword!');
-
-        await expect(FormAuthentication.errorMessage).toBeDisplayed();
-        await expect(FormAuthentication.errorMessage).toHaveText(expect.stringContaining('Your username is invalid!'));
+    it('should not login with empty username', async () => {
+        await verifyInvalidLogin('', 'SuperSecretPassword!', 'Your username is invalid!');
     });
 
     it('should not login with empty password', async () => {
-        await FormAuthentication.login('tomsmith', '');
-
-        await expect(FormAuthentication.errorMessage).toBeDisplayed();
-        await expect(FormAuthentication.errorMessage).toHaveText(expect.stringContaining('Your password is invalid!'));
+        await verifyInvalidLogin('tomsmith', '', 'Your password is invalid!');
     });
 });
-
-
